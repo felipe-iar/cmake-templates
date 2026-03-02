@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+
+<template>
+  <description>単一の実行可能ターゲットを含むCMake C プロジェクト。</description>
+  <displayname>単一のターゲット</displayname>
+
+  <files>
+    <file>$PROJ_DIR$\CMakeLists.txt</file>
+    <file>$PROJ_DIR$\main.c</file>
+  </files>
+
+</template>
+
+

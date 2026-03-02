@@ -1,0 +1,5 @@
+#pragma once
+
+#define VERSION @library_VERSION_MAJOR@
+
+int GetVersion();

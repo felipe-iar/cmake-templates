@@ -1,0 +1,10 @@
+#include <string>
+
+#define VERSION @library_VERSION_MAJOR@
+
+namespace Lib
+{
+  std::string GetBuildType();
+  
+  int GetVersion();
+}

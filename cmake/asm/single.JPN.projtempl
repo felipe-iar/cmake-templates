@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+
+<template>
+  <description>CMake Assembly project with a single executable target.</description>
+  <displayname>Single-target</displayname>
+
+  <files>
+    <file>$PROJ_DIR$\CMakeLists.txt</file>
+    <file>$PROJ_DIR$\asm-cm.s</file>
+    <file>$PROJ_DIR$\asm-rv32.s</file>
+  </files>
+
+</template>
+
+
