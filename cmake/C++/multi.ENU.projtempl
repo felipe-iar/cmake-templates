@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="iso-8859-1"?>
 
 <template>
-  <description>CMake C++ project with multiple targets.</description>
+  <description>CMake C++ project template with an executable and a library targets.</description>
   <displayname>Multi-target</displayname>
 
   <files>

@@ -1,68 +1,46 @@
-# This IDE supports CMake 3.31 or later
+# This IDE requires CMake version 3.31 or later
 cmake_minimum_required(VERSION 3.31)
-
-# This project only works with Ninja Multi-Config
-if(NOT "${CMAKE_GENERATOR}" STREQUAL "Ninja Multi-Config")
-  message(FATAL_ERROR "This project only works with the Ninja Multi-Config generator")
-endif()
-
-# Set CMake for cross-compiling
-set(CMAKE_SYSTEM_NAME Generic)
-
-# Enable all CMake configuration types
-set(CMAKE_CONFIGURATION_TYPES Debug Release RelWithDebInfo MinSizeRel)
 
 # Declare a CMake C project
 project(SingleTarget LANGUAGES C)
 
-# Get the TOOLKIT_DIR path
-if(DEFINED ENV{CC})
-  get_filename_component(BIN_DIR $ENV{CC} DIRECTORY)
-else()
-  get_filename_component(BIN_DIR ${CMAKE_C_COMPILER} DIRECTORY)
-endif()
-get_filename_component(TOOLKIT_DIR ${BIN_DIR} PATH)
-unset(BIN_DIR)
+# Enable IAR Compiler extensions
+set(CMAKE_C_EXTENSIONS ON)
 
 # Add an executable target
-add_executable(${PROJECT_NAME} main.c)
+add_executable(${PROJECT_NAME})
 
-# Set the target's compiler options
+# Specify target's sources
+target_sources(${PROJECT_NAME} PRIVATE
+  main.c
+)
+
+# Set target-specific compiler options
 target_compile_options(${PROJECT_NAME} PRIVATE
-  $<$<COMPILE_LANGUAGE:C>:-e>
+  --dlib_config=full
 )
 
-# Set the linker options
+# Set linker options for the executable target
 target_link_options(${PROJECT_NAME} PRIVATE
-  --map ${CMAKE_CURRENT_BINARY_DIR}/$<CONFIG>/$<TARGET_PROPERTY:NAME>.map
+  $<$<CONFIG:Debug>:${IAR_RT_LLIO_${CMAKE_C_COMPILER_ARCHITECTURE_ID}}>
+  --map $<TARGET_FILE_DIR:${PROJECT_NAME}>
 )
 
-# Generate the binaries
+# Use IAR ELF Tool to generate outputs in additional formats
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
   COMMAND ${CMAKE_IAR_ELFTOOL} --silent
-    --srec $<CONFIG>/$<TARGET_PROPERTY:NAME>.elf
-    $<CONFIG>/$<TARGET_PROPERTY:NAME>.srec
-  COMMAND ${CMAKE_IAR_ELFTOOL} --silent
-    --ihex $<CONFIG>/$<TARGET_PROPERTY:NAME>.elf
-    $<CONFIG>/$<TARGET_PROPERTY:NAME>.hex
+    --ihex $<TARGET_FILE:${PROJECT_NAME}>
+    $<TARGET_FILE_DIR:${PROJECT_NAME}>/${PROJECT_NAME}.hex
 )
 
- if("${CMAKE_C_COMPILER_ARCHITECTURE_ID}" MATCHES "ARM|RISCV|RISC-V")
-  # Add bin format
-  add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
-  COMMAND ${CMAKE_IAR_ELFTOOL} --silent
-    --bin $<CONFIG>/$<TARGET_PROPERTY:NAME>.elf
-    $<CONFIG>/$<TARGET_PROPERTY:NAME>.bin
-  )
-endif()
-
-# Uncomment this section to generate a clangd-compatible compile_commands file when building.
-# This is useful to configure code completion for editors like Visual Studio Code.
-# add_custom_target(clangd_compile_commands ALL COMMAND
-#   ${TOOLKIT_DIR}/../common/bin/iarbuild${CMAKE_HOST_EXECUTABLE_SUFFIX}
+## Uncomment this section to generate a clangd-compatible compile_commands file when building.
+## This is useful for configuring code completion in editors like Visual Studio Code.
+# add_custom_target(clangd_compile_commands ALL
+#   COMMAND ${TOOLKIT_DIR}/../common/bin/iarbuild${CMAKE_HOST_EXECUTABLE_SUFFIX}
 #     -E clangd_compile_commands
-#     --output ${CMAKE_CURRENT_BINARY_DIR}/$<CONFIG>/compile_commands.json
+#     --output $<TARGET_FILE_DIR:${PROJECT_NAME}>/compile_commands.json
 #     --build-dir ${CMAKE_CURRENT_BINARY_DIR}
 #     --configuration $<CONFIG>
 #     --parallel 4
-#     COMMENT "Generating ${CMAKE_CURRENT_BINARY_DIR}/$<CONFIG>/compile_commands.json")
+#   COMMENT "Generating ${CMAKE_CURRENT_BINARY_DIR}/$<CONFIG>/compile_commands.json"
+# )

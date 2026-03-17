@@ -1,14 +1,28 @@
-#include "lib.h"
-#include "version.h"
+/**
+  ******************************************************************************
+  * @file    main.c
+  * @brief   Generic application template
+  ******************************************************************************
+  */
+
+#include <stdbool.h>
 #include <stdio.h>
+#include "lib.h"
 
-int primes[5] = { 2, 3, 5, 7, 9 };
-  
-int main()
+/**
+  * @brief  Function description.
+  * @param  Function parameters description.
+  * @retval Return value description.
+  */
+int main(void)
 {
-  print(primes, 5);
-  
-  printf("Library version: %d\n", GetVersion());
+#if !defined(NDEBUG)
+  printf("Welcome!\nYou are now using the %s!\n", __VERSION__);
+  printf("Using user library version: %d\n", lib_version());
+#endif
 
-  while(1);
+  while(true)
+  {
+    lib_counter();
+  }
 }

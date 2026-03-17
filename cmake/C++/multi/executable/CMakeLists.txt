@@ -1,49 +1,34 @@
-# Declare a CMake C++ project
-project(executable LANGUAGES CXX)
+# Declare a CMake project
+project(Executable)
 
-add_executable(${PROJECT_NAME} main.cpp)
+# Enable IAR Compiler extensions
+set(CMAKE_CXX_EXTENSIONS ON)
 
-target_compile_options(${PROJECT_NAME} PRIVATE
-  $<$<COMPILE_LANGUAGE:CXX>:--libc++ --no_exceptions --no_rtti -e>
+# Add an executable target
+add_executable(${PROJECT_NAME})
+
+# Specify target's sources
+target_sources(${PROJECT_NAME} PRIVATE
+  main.cpp
 )
 
-target_link_options(${PROJECT_NAME} PRIVATE
-  --map ${CMAKE_CURRENT_BINARY_DIR}/$<CONFIG>/$<TARGET_PROPERTY:NAME>.map
-  --vfe
- )
+# Set target-specific compiler options
+target_compile_options(${PROJECT_NAME} PRIVATE
+  $<$<COMPILE_LANGUAGE:CXX>:--libc++ --no_exceptions --no_rtti>
+)
 
-# Generate the binaries
+# Set linker options for the executable target
+target_link_options(${PROJECT_NAME} PRIVATE
+  $<$<COMPILE_LANGUAGE:CXX>:--vfe>
+  $<$<CONFIG:Debug>:${IAR_RT_LLIO_${CMAKE_CXX_COMPILER_ARCHITECTURE_ID}}>
+  --map $<TARGET_FILE_DIR:${PROJECT_NAME}>
+)
+
+# Use IAR ELF Tool to generate outputs in additional formats
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
   COMMAND ${CMAKE_IAR_ELFTOOL} --silent
-    --srec $<CONFIG>/$<TARGET_PROPERTY:NAME>.elf
-    $<CONFIG>/$<TARGET_PROPERTY:NAME>.srec
-  COMMAND ${CMAKE_IAR_ELFTOOL} --silent
-    --ihex $<CONFIG>/$<TARGET_PROPERTY:NAME>.elf
-    $<CONFIG>/$<TARGET_PROPERTY:NAME>.hex
+    --ihex $<TARGET_FILE:${PROJECT_NAME}>
+    $<TARGET_FILE_DIR:${PROJECT_NAME}>/${PROJECT_NAME}.hex
 )
 
-if("${CMAKE_C_COMPILER_ARCHITECTURE_ID}" MATCHES "RISCV|RISC-V")
-  # Override the default heap size.
-  target_link_options(${PROJECT_NAME} PRIVATE
-    --config_def HEAP_SIZE=8192)
-endif()
-
-if("${CMAKE_C_COMPILER_ARCHITECTURE_ID}" MATCHES "ARM|RISCV|RISC-V")
-   target_link_options(${PROJECT_NAME} PRIVATE
-   "$<$<CONFIG:Debug>:--semihosting>"
-   )
-
- # Add bin format
- add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
- COMMAND ${CMAKE_IAR_ELFTOOL} --silent
-   --bin $<CONFIG>/$<TARGET_PROPERTY:NAME>.elf
-   $<CONFIG>/$<TARGET_PROPERTY:NAME>.bin
-  )
-
-elseif("${CMAKE_C_COMPILER_ARCHITECTURE_ID}" MATCHES "RX|RL78|RH850")
- target_link_options(${PROJECT_NAME} PRIVATE
-   "$<$<CONFIG:Debug>:--debug_lib>"
- )
-endif()
-
-target_link_libraries(${PROJECT_NAME} library)
+target_link_libraries(${PROJECT_NAME} Library)

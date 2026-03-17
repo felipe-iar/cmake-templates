@@ -1,5 +1,5 @@
 #pragma once
 
-#define VERSION @library_VERSION_MAJOR@
+#define VERSION @Library_VERSION_MAJOR@
 
-int GetVersion();
+int GetVersion(void);

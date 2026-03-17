@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="iso-8859-1"?>
 
 <template>
-  <description>CMake C++ project a single executable target.</description>
+  <description>CMake C++ project with a single executable target.</description>
   <displayname>Single-target</displayname>
 
   <files>

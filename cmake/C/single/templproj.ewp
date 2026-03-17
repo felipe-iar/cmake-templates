@@ -53,4 +53,21 @@
         <name>$PROJ_DIR$\CMakeLists.txt</name>
         <tag>IAR.ControlFile</tag>
     </file>
+    <projectSettings>
+        <CMake_ARM>
+            <cmakePresetName>ninja-multi</cmakePresetName>
+        </CMake_ARM>
+        <CMake_RISCV>
+            <cmakePresetName>ninja-multi</cmakePresetName>
+        </CMake_RISCV>
+        <CMake_RH850>
+            <cmakePresetName>ninja-multi</cmakePresetName>
+        </CMake_RH850>
+        <CMake_RL78>
+            <cmakePresetName>ninja-multi</cmakePresetName>
+        </CMake_RL78>
+        <CMake_RX>
+            <cmakePresetName>ninja-multi</cmakePresetName>
+        </CMake_RX>
+    </projectSettings>
 </project>

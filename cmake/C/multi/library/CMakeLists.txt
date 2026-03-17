@@ -1,29 +1,32 @@
-# Prevents CMake from prepending `lib` to libraries
-set(CMAKE_STATIC_LIBRARY_PREFIX "")
-
 # Declare a CMake C project
-project(library LANGUAGES C VERSION 8)
+project(Library VERSION 10)
 
-# Add static library
+# Enable IAR Compiler extensions
+set(CMAKE_C_EXTENSIONS ON)
+
+# Declare the "Library" static library
 add_library(${PROJECT_NAME} STATIC)
 
+target_include_directories(${PROJECT_NAME}
+  PUBLIC
+    # library/include is public for any targets linking against it
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  PRIVATE
+    # version.h can only be consumed by Library itself
+    ${CMAKE_CURRENT_BINARY_DIR}
+)
+
+# Specify target's sources
 target_sources(${PROJECT_NAME} PRIVATE
   lib.c
-  # Only for debug configuration types
+  # Only used in the debug configuration
   $<$<CONFIG:Debug>:version-debug.c>
 )
 
-target_compile_options(${PROJECT_NAME} PRIVATE
-  $<$<COMPILE_LANGUAGE:C>:-e>
+# Set target-specific compiler options
+target_compile_options(${PROJECT_NAME} PUBLIC
+  --dlib_config=full
 )
 
-# Expose the library's header directory for any targets
-target_include_directories(${PROJECT_NAME} PUBLIC 
-  include
-  # For `version.h.in`
-  ${CMAKE_CURRENT_BINARY_DIR}
-)
-
-#Configure version
+# Configure `version.h` using `version.h.in`
 configure_file(version.h.in version.h)
-

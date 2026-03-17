@@ -1,3 +1,6 @@
 #include "version.h"
 
-int GetVersion() { return VERSION; }
+int GetVersion(void)
+{
+  return VERSION;
+}

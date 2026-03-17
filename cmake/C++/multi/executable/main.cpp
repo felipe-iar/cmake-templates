@@ -1,21 +1,30 @@
+/**
+  ******************************************************************************
+  * @file    main.cpp
+  * @brief   Generic application template
+  ******************************************************************************
+  */
 
+#include <iostream>
 #include "lib.h"
-#include "version.h"
-
-std::vector<int> primes{ 2, 3, 5, 7 };
-std::vector<char> hello{ 'h', 'e', 'l', 'l', 'o' };
   
-int main()
+/**
+  * @brief  Function description.
+  * @param  Function parameters description.
+  * @retval Return value description.
+  */
+int main(void)
 {
   using namespace std;
-
-  Lib::BitString<int> MyPrimes(primes);
-  MyPrimes.print();
-  Lib::BitString<char> MyHello(hello);
-  MyHello.print();
   
-  cout << "Build type: " << Lib::GetBuildType() << endl;
-  cout << "Library version: " << Lib::GetVersion() << endl;
+#if !defined(NDEBUG)
+  cout << "Welcome!" << endl;
+  cout << "You are now using the " << __VERSION__ << endl;
+  cout << "Using user library version: " << Lib::Version() << endl;
+#endif
   
-  while(1);
+  while(true)
+  {
+    Lib::Counter();
+  }
 }
