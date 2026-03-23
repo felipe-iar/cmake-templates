@@ -1,18 +1,16 @@
 /**
-  ******************************************************************************
-  * @file    main.cpp
-  * @brief   Generic application template
-  ******************************************************************************
-  */
+ * @file   main.cpp
+ * @brief  Generic application template
+ */
 
 #include <cstdint>
 #include <iostream>
 
 /**
-  * @brief  Function description.
-  * @param  Function parameters description.
-  * @retval Return value description.
-  */
+ * @brief  The main function.
+ * @param  None.
+ * @retval None.
+ */
 int main(void)
 {
   using namespace std;

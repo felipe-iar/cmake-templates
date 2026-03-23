@@ -1,10 +1,7 @@
 /**
-  ******************************************************************************
-  * @file    asm-RL78.s
-  * @brief   Generic Renesas RL78 application template
-  ******************************************************************************
-  */
-
+ * @file   asm-RL78.s
+ * @brief  Generic Renesas RL78 application template
+ */
         NAME    main                 ; Label this program
         PUBLIC  main
         PUBLIC  __iar_program_start

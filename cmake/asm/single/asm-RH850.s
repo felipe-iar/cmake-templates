@@ -1,10 +1,7 @@
 /**
-  ******************************************************************************
-  * @file    asm-RH850.s
-  * @brief   Generic Renesas RH850 application template
-  ******************************************************************************
-  */
-
+ * @file   asm-RH850.s
+ * @brief  Generic Renesas RH850 application template
+ */
         NAME            main ; Label this program
         PUBLIC          main
         PUBLIC          __iar_program_start

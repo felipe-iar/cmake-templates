@@ -1,7 +1,7 @@
 # Declare a CMake C project
 project(Executable)
 
-# Enable IAR Compiler extensions
+# Enable IAR Compiler extensions (-e)
 set(CMAKE_C_EXTENSIONS ON)
 
 # Add an executable target
@@ -30,4 +30,5 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
     $<TARGET_FILE_DIR:${PROJECT_NAME}>/${PROJECT_NAME}.hex
 )
 
+# Link Executable against Library
 target_link_libraries(${PROJECT_NAME} Library)

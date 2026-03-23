@@ -1,9 +1,7 @@
 /**
-  ******************************************************************************
-  * @file    asm-ARM.s
-  * @brief   Generic Arm Cortex-M application template
-  ******************************************************************************
-  */
+ * @file   asm-ARM.s
+ * @brief  Generic Arm Cortex-M application template
+ */
         PUBLIC  __iar_program_start
         PUBLIC  __vector_table
 

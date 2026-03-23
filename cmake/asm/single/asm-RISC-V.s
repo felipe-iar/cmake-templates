@@ -1,9 +1,7 @@
 /**
-  ******************************************************************************
-  * @file    asm-RISC-V.s
-  * @brief   Generic RISC-V application template
-  ******************************************************************************
-  */
+ * @file   asm-RISC-V.s
+ * @brief  Generic RISC-V application template
+ */
         MODULE  main
 
         PUBLIC  main                    ; make the main label visible

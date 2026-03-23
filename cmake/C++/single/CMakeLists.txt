@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.31)
 # Declare a CMake C++ project
 project(SingleTarget LANGUAGES CXX)
 
-# Enable IAR Compiler extensions
+# Enable IAR Compiler extensions (-e)
 set(CMAKE_CXX_EXTENSIONS ON)
 
 # Add an executable target
@@ -36,12 +36,14 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
 
 ## Uncomment this section to generate a clangd-compatible compile_commands file when building.
 ## This is useful for configuring code completion in editors like Visual Studio Code.
-# add_custom_target(clangd_compile_commands ALL
-#   COMMAND ${TOOLKIT_DIR}/../common/bin/iarbuild${CMAKE_HOST_EXECUTABLE_SUFFIX}
-#     -E clangd_compile_commands
-#     --output $<TARGET_FILE_DIR:${PROJECT_NAME}>/compile_commands.json
-#     --build-dir ${CMAKE_CURRENT_BINARY_DIR}
-#     --configuration $<CONFIG>
-#     --parallel 4
-#   COMMENT "Generating ${CMAKE_CURRENT_BINARY_DIR}/$<CONFIG>/compile_commands.json"
-# )
+#cmake_path(GET CMAKE_C_COMPILER PARENT_PATH BIN_DIR)
+#cmake_path(GET BIN_DIR PARENT_PATH TOOLKIT_DIR)
+#add_custom_target(clangd_compile_commands ALL
+#  COMMAND ${TOOLKIT_DIR}/../common/bin/iarbuild${CMAKE_HOST_EXECUTABLE_SUFFIX}
+#    -E clangd_compile_commands
+#    --output $<TARGET_FILE_DIR:${PROJECT_NAME}>/compile_commands.json
+#    --build-dir ${CMAKE_CURRENT_BINARY_DIR}
+#    --configuration $<CONFIG>
+#    --parallel 4
+#  COMMENT "Generating $<TARGET_FILE_DIR:${PROJECT_NAME}>/compile_commands.json"
+#)

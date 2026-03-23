@@ -1,3 +1,8 @@
+/**
+ * @file   lib.c
+ * @brief  Generic library template
+ */
+
 #include <stdint.h>
 #include "lib.h"
 #include "version.h"
@@ -11,9 +16,5 @@ void lib_counter(void)
 
 int lib_version(void)
 {
-#if !defined(NDEBUG)
-  return GetVersion();
-#else
-#warning lib_version() has been disabled for this build configuration.
-#endif
+  return VERSION;
 }

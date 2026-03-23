@@ -1,19 +1,17 @@
 /**
-  ******************************************************************************
-  * @file    main.c
-  * @brief   Generic application template
-  ******************************************************************************
-  */
+ * @file   main.c
+ * @brief  Generic application template
+ */
 
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 
 /**
-  * @brief  Function description.
-  * @param  Function parameters description.
-  * @retval Return value description.
-  */
+ * @brief  The main function.
+ * @param  None.
+ * @retval None.
+ */
 int main(void)
 {
   static uint_fast32_t counter = 0;

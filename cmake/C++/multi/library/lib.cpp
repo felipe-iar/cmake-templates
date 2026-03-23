@@ -1,6 +1,10 @@
-#include "version.h"
+/**
+ * @file   lib.cpp
+ * @brief  Generic library template
+ */
 
 #include <cstdint>
+#include "version.h"
 
 namespace Lib
 {

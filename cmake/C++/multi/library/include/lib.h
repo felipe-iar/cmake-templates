@@ -12,7 +12,7 @@ namespace Lib
   /**
   * @brief  Library version.
   * @param  None.
-  * @retval Returns library version.
+  * @retval The library version.
   */
   int Version();
 }

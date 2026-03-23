@@ -1,5 +1,4 @@
 #pragma once
 
+// VERSION is configured via CMAkeLists by project()
 #define VERSION @Library_VERSION_MAJOR@
-
-int GetVersion(void);

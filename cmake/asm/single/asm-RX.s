@@ -1,9 +1,7 @@
 /**
-  ******************************************************************************
-  * @file    asm-RX.s
-  * @brief   Generic Renesas RX application template
-  ******************************************************************************
-  */
+ * @file   asm-RX.s
+ * @brief  Generic Renesas RX application template
+ */
         NAME    main
         RTMODEL "__double_size", "32"
         RTMODEL "__int_size", "32"

@@ -1,8 +1,8 @@
 # Declare a CMake C++ project
 project(Library VERSION 10)
 
-# Enable IAR Compiler extensions
-set(CMAKE_C_EXTENSIONS ON)
+# Enable IAR Compiler extensions (-e)
+set(CMAKE_CXX_EXTENSIONS ON)
 
 # Declare the "Library" static library
 add_library(${PROJECT_NAME} STATIC)
@@ -10,7 +10,7 @@ add_library(${PROJECT_NAME} STATIC)
 target_include_directories(${PROJECT_NAME}
   PUBLIC
     # library/include is public for any targets linking against it
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    include
   PRIVATE
     # version.h can only be consumed by Library itself
     ${CMAKE_CURRENT_BINARY_DIR}
